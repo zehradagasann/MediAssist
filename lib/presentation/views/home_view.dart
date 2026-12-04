@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'complaint_selection_view.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_colors.dart';
 
@@ -7,34 +7,14 @@ class HomeView extends StatelessWidget {
   const HomeView({super.key});
 
   // Şikâyet kategorilerini gösteren alt panel.
-  void _showComplaints(BuildContext context) {
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      builder: (context) {
-        return SafeArea(
-          child: ListView(
-            shrinkWrap: true,
-            children: [
-              const ListTile(
-                title: Text(
-                  'Desteklenen şikâyetler',
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
-              ),
-
-              ...AppConstants.complaints.map(
-                (complaint) => ListTile(
-                  leading: const Icon(Icons.medical_services_outlined),
-                  title: Text(complaint),
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
+ void _startNewCase(BuildContext context) {
+  Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (context) =>
+          const ComplaintSelectionView(),
+    ),
+  );
+}
 
   @override
   Widget build(BuildContext context) {
@@ -96,10 +76,10 @@ class HomeView extends StatelessWidget {
                 const SizedBox(height: 24),
 
                 FilledButton.icon(
-                  onPressed: () => _showComplaints(context),
-                  icon: const Icon(Icons.add_circle_outline),
-                  label: const Text('Şikâyet kategorilerini gör'),
-                ),
+  onPressed: () => _startNewCase(context),
+  icon: const Icon(Icons.add_circle_outline),
+  label: const Text('Yeni Eğitim Vakası Başlat'),
+),
 
                 const SizedBox(height: 28),
 
