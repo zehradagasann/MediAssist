@@ -2,27 +2,37 @@ import 'package:flutter/foundation.dart';
 
 import '../../domain/entities/question.dart';
 import '../../domain/strategies/question_strategy.dart';
+import '../../domain/rules/conditional_question_engine.dart';
+import '../../domain/entities/assessment_result.dart';
+import '../../domain/usecases/evaluate_case_usecase.dart';
 
-/// Eğitim vakasının soru ve cevap durumunu yönetir.
 class CaseViewModel extends ChangeNotifier {
-  // Soru listesi
-  final List<Question> _questions;
+  final List<Question> _baseQuestions;
 
-  // Kullanıcının cevapları
+  final ConditionalQuestionEngine _questionEngine;
+
+  List<Question> _questions = [];
+
   final Map<String, String> _answers = {};
 
-  // Aktif sorunun indeksi
   int _currentIndex = 0;
 
   // Constructor
-  CaseViewModel({required QuestionStrategy strategy})
-    : _questions = List<Question>.unmodifiable(strategy.generateQuestions()) {
-    if (_questions.isEmpty) {
+  CaseViewModel({
+    required QuestionStrategy strategy,
+    this._questionEngine = const ConditionalQuestionEngine(),
+  }) : _baseQuestions = List<Question>.unmodifiable(
+         strategy.generateQuestions(),
+       ) {
+    if (_baseQuestions.isEmpty) {
       throw ArgumentError('Soru listesi boş olamaz.');
     }
+
+    _questions = _baseQuestions;
   }
 
-  // Getter metotları
+  // GETTER METOTLARI
+
   List<Question> get questions => _questions;
 
   Map<String, String> get answers => Map.unmodifiable(_answers);
@@ -31,9 +41,18 @@ class CaseViewModel extends ChangeNotifier {
 
   int get totalQuestions => _questions.length;
 
+  int get answeredCount => _answers.length;
+  AssessmentResult get assessment {
+    return const EvaluateCaseUseCase().call(
+      questions: _questions,
+      answers: _answers,
+    );
+  }
+
   bool get isCompleted => _currentIndex >= _questions.length;
 
-  // Aktif soruyu döndürür.
+  double get progress => _currentIndex / _questions.length;
+
   Question? get currentQuestion {
     if (isCompleted) {
       return null;
@@ -42,7 +61,6 @@ class CaseViewModel extends ChangeNotifier {
     return _questions[_currentIndex];
   }
 
-  // Aktif sorunun seçilmiş cevabı
   String? get selectedAnswer {
     final question = currentQuestion;
 
@@ -53,10 +71,6 @@ class CaseViewModel extends ChangeNotifier {
     return _answers[question.id];
   }
 
-  // İlerleme oranı
-  double get progress => _currentIndex / _questions.length;
-
-  // Sonraki soruya geçilebilir mi?
   bool get canGoNext {
     final question = currentQuestion;
 
@@ -67,7 +81,7 @@ class CaseViewModel extends ChangeNotifier {
     return !question.isRequired || _answers.containsKey(question.id);
   }
 
-  // Cevabı kaydeder.
+  // Cevap seçme işlemi
   void selectAnswer(String answer) {
     final question = currentQuestion;
 
@@ -81,7 +95,30 @@ class CaseViewModel extends ChangeNotifier {
 
     _answers[question.id] = answer;
 
+    _refreshQuestions(question.id);
+
     notifyListeners();
+  }
+
+  // Dinamik soru listesini günceller.
+  void _refreshQuestions(String activeQuestionId) {
+    _questions = _questionEngine.buildQuestions(
+      baseQuestions: _baseQuestions,
+      answers: _answers,
+    );
+
+    final validIds = _questions.map((question) => question.id).toSet();
+
+    // Kaldırılan soruların cevaplarını temizler.
+    _answers.removeWhere((id, answer) => !validIds.contains(id));
+
+    final updatedIndex = _questions.indexWhere(
+      (question) => question.id == activeQuestionId,
+    );
+
+    if (updatedIndex >= 0) {
+      _currentIndex = updatedIndex;
+    }
   }
 
   // Sonraki soruya geçer.
@@ -104,11 +141,13 @@ class CaseViewModel extends ChangeNotifier {
     }
   }
 
-  // Vakayı baştan başlatır.
+  // Vakayı sıfırlar.
   void resetCase() {
     _currentIndex = 0;
 
     _answers.clear();
+
+    _questions = _baseQuestions;
 
     notifyListeners();
   }

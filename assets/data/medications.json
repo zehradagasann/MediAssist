@@ -1,0 +1,55 @@
+[
+  {
+    "id": "paracetamol",
+    "name": "Parasetamol",
+    "category": "Analjezik / Antipiretik",
+    "description": "Ağrı ve ateş için kullanılan bir etkin maddedir.",
+    "warnings": [
+      "Karaciğer hastalığı öyküsü değerlendirilmelidir.",
+      "Aynı etkin maddeyi içeren diğer ilaçlar kontrol edilmelidir.",
+      "İlaç alerjisi ve mevcut ilaçlar sorgulanmalıdır."
+    ],
+    "source": "NHS - Paracetamol",
+    "sourceUrl": "https://www.nhs.uk/medicines/paracetamol-for-adults/"
+  },
+  {
+    "id": "ibuprofen",
+    "name": "İbuprofen",
+    "category": "NSAİİ",
+    "description": "Steroid olmayan antiinflamatuvar ilaç grubunda yer alır.",
+    "warnings": [
+      "Mide ülseri ve kanama öyküsü değerlendirilmelidir.",
+      "Böbrek hastalığı öyküsü kontrol edilmelidir.",
+      "Diğer NSAİİ ilaçların kullanımı sorgulanmalıdır.",
+      "Gebelik ve ilaç etkileşimleri değerlendirilmelidir."
+    ],
+    "source": "NHS - Ibuprofen",
+    "sourceUrl": "https://www.nhs.uk/medicines/ibuprofen-for-adults/"
+  },
+  {
+    "id": "omeprazole",
+    "name": "Omeprazol",
+    "category": "Proton pompası inhibitörü",
+    "description": "Mide asidi üretimini azaltan bir etkin maddedir.",
+    "warnings": [
+      "Mevcut ilaçlarla olası etkileşimler değerlendirilmelidir.",
+      "Uzun süreli kullanım gereksinimi hekim tarafından değerlendirilmelidir.",
+      "İlaç alerjisi ve hastalık öyküsü kontrol edilmelidir."
+    ],
+    "source": "NHS - Omeprazole",
+    "sourceUrl": "https://www.nhs.uk/medicines/omeprazole/"
+  },
+  {
+    "id": "salbutamol",
+    "name": "Salbutamol",
+    "category": "Bronkodilatör",
+    "description": "Solunum yollarındaki kasların gevşemesine yardımcı olan bir etkin maddedir.",
+    "warnings": [
+      "Kalp hastalığı ve mevcut ilaçlar değerlendirilmelidir.",
+      "İnhaler kullanım tekniği kontrol edilmelidir.",
+      "Sık kullanım gereksinimi hastalık kontrolünün yeniden değerlendirilmesini gerektirebilir."
+    ],
+    "source": "NHS - Salbutamol",
+    "sourceUrl": "https://www.nhs.uk/medicines/salbutamol-inhaler/"
+  }
+]

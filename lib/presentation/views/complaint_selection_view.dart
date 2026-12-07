@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../../domain/strategies/headache_education_strategy.dart';
+
 import 'package:provider/provider.dart';
 
 import '../../core/constants/complaint_catalog.dart';
@@ -10,6 +13,9 @@ import '../../domain/factories/question_strategy_factory.dart';
 
 import '../viewmodels/case_view_model.dart';
 import 'question_view.dart';
+import '../../domain/rules/additional_diagnosis_catalog.dart';
+import '../../domain/strategies/additional_education_strategy.dart';
+import '../../domain/strategies/question_strategy.dart';
 
 class ComplaintSelectionView extends StatelessWidget {
   const ComplaintSelectionView({super.key});
@@ -34,22 +40,27 @@ class ComplaintSelectionView extends StatelessWidget {
     }
   }
 
-  // Seçilen şikâyete ait eğitim vakasını başlatır.
   void _startCase(BuildContext context, Complaint complaint) {
-    final strategy = QuestionStrategyFactory.createStrategy(
-      complaint.type,
-    );
+    final baseStrategy = QuestionStrategyFactory.createStrategy(complaint.type);
+
+    final profile = AdditionalDiagnosisCatalog.forType(complaint.type);
+
+    final QuestionStrategy strategy;
+
+    if (complaint.type == ComplaintType.headache) {
+      strategy = HeadacheEducationStrategy(baseStrategy);
+    } else if (profile != null) {
+      strategy = AdditionalEducationStrategy(baseStrategy, profile);
+    } else {
+      strategy = baseStrategy;
+    }
 
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (context) {
           return ChangeNotifierProvider(
-            create: (_) => CaseViewModel(
-              strategy: strategy,
-            ),
-            child: QuestionView(
-              complaint: complaint,
-            ),
+            create: (_) => CaseViewModel(strategy: strategy),
+            child: QuestionView(complaint: complaint),
           );
         },
       ),
@@ -59,9 +70,7 @@ class ComplaintSelectionView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Yeni Vaka'),
-      ),
+      appBar: AppBar(title: const Text('Yeni Vaka')),
 
       body: SafeArea(
         child: ListView(
@@ -81,10 +90,7 @@ class ComplaintSelectionView extends StatelessWidget {
 
             const Text(
               'Kurgusal eğitim vakasının temel şikâyetini seçiniz.',
-              style: TextStyle(
-                color: AppColors.textSecondary,
-                fontSize: 15,
-              ),
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 15),
             ),
 
             const SizedBox(height: 24),
@@ -106,9 +112,7 @@ class ComplaintSelectionView extends StatelessWidget {
 
                   title: Text(
                     complaint.name,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
 
                   subtitle: Text(complaint.description),

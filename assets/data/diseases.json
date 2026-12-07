@@ -1,0 +1,134 @@
+[
+  {
+    "id": "migraine",
+    "name": "Migren",
+    "category": "Baş ağrısı",
+    "description": "Tekrarlayan baş ağrısı ataklarıyla seyreden nörolojik bir hastalıktır.",
+    "features": [
+      "Zonklayıcı baş ağrısı",
+      "Bulantı",
+      "Işık ve ses hassasiyeti"
+    ],
+    "source": "NICE CG150",
+    "sourceUrl": "https://www.nice.org.uk/guidance/cg150/chapter/recommendations"
+  },
+  {
+    "id": "tension_headache",
+    "name": "Gerilim tipi baş ağrısı",
+    "category": "Baş ağrısı",
+    "description": "Genellikle baskı veya sıkışma hissiyle karakterize bir baş ağrısı türüdür.",
+    "features": [
+      "Baskı şeklinde ağrı",
+      "İki taraflı ağrı",
+      "Hafif veya orta şiddette ağrı"
+    ],
+    "source": "NICE CG150",
+    "sourceUrl": "https://www.nice.org.uk/guidance/cg150/chapter/recommendations"
+  },
+  {
+    "id": "cluster_headache",
+    "name": "Küme tipi baş ağrısı",
+    "category": "Baş ağrısı",
+    "description": "Genellikle tek taraflı, çok şiddetli baş ağrısı ataklarıyla seyreden bir baş ağrısı türüdür.",
+    "features": [
+      "Göz çevresinde şiddetli ağrı",
+      "Göz yaşarması",
+      "Burun akıntısı"
+    ],
+    "source": "NICE CG150",
+    "sourceUrl": "https://www.nice.org.uk/guidance/cg150/chapter/recommendations"
+  },
+  {
+    "id": "dyspepsia",
+    "name": "Dispepsi",
+    "category": "Karın ağrısı",
+    "description": "Üst sindirim sistemiyle ilişkili bir yakınmalar bütünüdür.",
+    "features": [
+      "Üst karın bölgesinde rahatsızlık",
+      "Şişkinlik",
+      "Yanma hissi"
+    ],
+    "source": "NICE CG184",
+    "sourceUrl": "https://www.nice.org.uk/guidance/cg184/chapter/recommendations"
+  },
+  {
+    "id": "gastroenteritis",
+    "name": "Akut gastroenterit",
+    "category": "Karın ağrısı / Ateş",
+    "description": "Sindirim sistemini etkileyen ve farklı etkenlerden kaynaklanabilen bir klinik tablodur.",
+    "features": [
+      "İshal",
+      "Bulantı ve kusma",
+      "Karın ağrısı"
+    ],
+    "source": "CDC - Norovirus (viral gastroenterit örneği)",
+    "sourceUrl": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/norovirus.html"
+  },
+  {
+    "id": "upper_respiratory_infection",
+    "name": "Viral üst solunum yolu enfeksiyonu",
+    "category": "Öksürük",
+    "description": "Üst solunum yollarını etkileyen viral enfeksiyonları ifade eder.",
+    "features": [
+      "Öksürük",
+      "Burun akıntısı",
+      "Burun tıkanıklığı"
+    ],
+    "source": "CDC - Adult Outpatient Care",
+    "sourceUrl": "https://www.cdc.gov/antibiotic-use/hcp/clinical-care/adult-outpatient.html"
+  },
+  {
+    "id": "asthma",
+    "name": "Astım",
+    "category": "Öksürük",
+    "description": "Solunum yollarını etkileyen kronik bir hastalıktır. Tanının doğrulanmasında objektif testler önemlidir.",
+    "features": [
+      "Hırıltılı solunum",
+      "Değişken öksürük",
+      "Nefes darlığı"
+    ],
+    "source": "NICE NG245",
+    "sourceUrl": "https://www.nice.org.uk/guidance/ng245/chapter/recommendations"
+  },
+  {
+    "id": "viral_pharyngitis",
+    "name": "Viral farenjit",
+    "category": "Boğaz ağrısı",
+    "description": "Virüslerin neden olduğu yutak iltihabıdır.",
+    "features": [
+      "Boğaz ağrısı",
+      "Öksürük",
+      "Burun akıntısı"
+    ],
+    "source": "CDC - Pharyngitis",
+    "sourceUrl": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html"
+  },
+  {
+    "id": "streptococcal_pharyngitis",
+    "name": "Streptokokal farenjit",
+    "category": "Boğaz ağrısı",
+    "description": "A grubu streptokokların neden olduğu bakteriyel farenjittir. Tanının doğrulanması için uygun testler gerekebilir.",
+    "features": [
+      "Boğaz ağrısı",
+      "Ateş",
+      "Bademciklerde eksüda",
+      "Boyunda hassas lenf düğümleri"
+    ],
+    "source": "CDC - Group A Streptococcal Pharyngitis",
+    "sourceUrl": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html"
+  },
+  {
+    "id": "influenza",
+    "name": "İnfluenza",
+    "category": "Ateş",
+    "description": "İnfluenza virüslerinin neden olduğu bulaşıcı bir solunum yolu hastalığıdır.",
+    "features": [
+      "Ateş",
+      "Kas ağrısı",
+      "Öksürük",
+      "Halsizlik"
+    ],
+    "source": "CDC - Influenza",
+    "sourceUrl": "https://www.cdc.gov/flu/hcp/clinical-signs/"
+  }
+]

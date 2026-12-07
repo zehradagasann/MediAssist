@@ -4,14 +4,15 @@ import 'package:provider/provider.dart';
 import '../../core/theme/app_colors.dart';
 import '../../domain/entities/complaint.dart';
 import '../viewmodels/case_view_model.dart';
+import '../widgets/assessment_panel.dart';
+import '../../domain/engines/diagnosis_engine.dart';
+import '../widgets/diagnosis_panel.dart';
+import '../../domain/rules/additional_diagnosis_catalog.dart';
 
 class QuestionView extends StatelessWidget {
   final Complaint complaint;
 
-  const QuestionView({
-    super.key,
-    required this.complaint,
-  });
+  const QuestionView({super.key, required this.complaint});
 
   @override
   Widget build(BuildContext context) {
@@ -27,17 +28,11 @@ class QuestionView extends StatelessWidget {
 
     // Null kontrolü
     if (question == null) {
-      return const Scaffold(
-        body: Center(
-          child: Text('Soru bulunamadı.'),
-        ),
-      );
+      return const Scaffold(body: Center(child: Text('Soru bulunamadı.')));
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Anamnez Asistanı'),
-      ),
+      appBar: AppBar(title: const Text('Anamnez Asistanı')),
 
       body: SafeArea(
         child: ListView(
@@ -57,9 +52,7 @@ class QuestionView extends StatelessWidget {
 
             const Text(
               'Kurgusal eğitim vakası',
-              style: TextStyle(
-                color: AppColors.textSecondary,
-              ),
+              style: TextStyle(color: AppColors.textSecondary),
             ),
 
             const SizedBox(height: 20),
@@ -94,13 +87,10 @@ class QuestionView extends StatelessWidget {
 
             // Soru seçeneklerini oluştur.
             ...question.options.map((option) {
-              final isSelected =
-                  viewModel.selectedAnswer == option;
+              final isSelected = viewModel.selectedAnswer == option;
 
               return Card(
-                color: isSelected
-                    ? AppColors.lightPrimary
-                    : AppColors.surface,
+                color: isSelected ? AppColors.lightPrimary : AppColors.surface,
 
                 margin: const EdgeInsets.only(bottom: 12),
 
@@ -119,9 +109,7 @@ class QuestionView extends StatelessWidget {
                   selected: isSelected,
 
                   onTap: () {
-                    context
-                        .read<CaseViewModel>()
-                        .selectAnswer(option);
+                    context.read<CaseViewModel>().selectAnswer(option);
                   },
                 ),
               );
@@ -133,15 +121,12 @@ class QuestionView extends StatelessWidget {
             FilledButton(
               onPressed: viewModel.canGoNext
                   ? () {
-                      context
-                          .read<CaseViewModel>()
-                          .nextQuestion();
+                      context.read<CaseViewModel>().nextQuestion();
                     }
                   : null,
 
               child: Text(
-                viewModel.currentIndex ==
-                        viewModel.totalQuestions - 1
+                viewModel.currentIndex == viewModel.totalQuestions - 1
                     ? 'Vakayı Tamamla'
                     : 'Sonraki Soru',
               ),
@@ -153,9 +138,7 @@ class QuestionView extends StatelessWidget {
             OutlinedButton(
               onPressed: viewModel.currentIndex > 0
                   ? () {
-                      context
-                          .read<CaseViewModel>()
-                          .previousQuestion();
+                      context.read<CaseViewModel>().previousQuestion();
                     }
                   : null,
 
@@ -167,15 +150,14 @@ class QuestionView extends StatelessWidget {
     );
   }
 
-  // Vaka tamamlandığında gösterilecek ekran.
-  Widget _buildCompletedView(
-    BuildContext context,
-    CaseViewModel viewModel,
-  ) {
+  Widget _buildCompletedView(BuildContext context, CaseViewModel viewModel) {
+    final diagnosisResult = const DiagnosisEngine().evaluate(
+      complaintType: complaint.type,
+      answers: viewModel.answers,
+    );
+
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Vaka Özeti'),
-      ),
+      appBar: AppBar(title: const Text('Vaka Özeti')),
 
       body: SafeArea(
         child: ListView(
@@ -193,10 +175,7 @@ class QuestionView extends StatelessWidget {
             const Text(
               'Vaka Tamamlandı!',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 26,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 12),
@@ -207,13 +186,22 @@ class QuestionView extends StatelessWidget {
             ),
 
             const SizedBox(height: 24),
+            DiagnosisPanel(
+              result: diagnosisResult,
+              source:
+                  AdditionalDiagnosisCatalog.forType(complaint.type)?.source ??
+                  'NICE CG150 - Headaches in over 12s',
+            ),
+
+            const SizedBox(height: 24),
+
+            AssessmentPanel(result: viewModel.assessment),
+
+            const SizedBox(height: 24),
 
             const Text(
               'Verilen Cevaplar',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 12),
@@ -224,8 +212,7 @@ class QuestionView extends StatelessWidget {
                   title: Text(question.text),
 
                   subtitle: Text(
-                    viewModel.answers[question.id] ??
-                        'Cevaplanmadı',
+                    viewModel.answers[question.id] ?? 'Cevaplanmadı',
                   ),
                 ),
               ),
@@ -237,10 +224,7 @@ class QuestionView extends StatelessWidget {
               'Bu özet yalnızca eğitim amaçlıdır. '
               'Tıbbi teşhis veya tedavi önerisi içermez.',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                color: AppColors.textSecondary,
-                fontSize: 12,
-              ),
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
             ),
 
             const SizedBox(height: 20),
