@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../widgets/training_history_save_button.dart';
+
 import 'package:provider/provider.dart';
 
 import '../../core/theme/app_colors.dart';
@@ -186,6 +189,12 @@ class QuestionView extends StatelessWidget {
             ),
 
             const SizedBox(height: 24),
+            TrainingHistorySaveButton(
+              title: complaint.name,
+              result: diagnosisResult,
+              questionCount: viewModel.answers.length,
+            ),
+            const SizedBox(height: 16),
             DiagnosisPanel(
               result: diagnosisResult,
               source:
